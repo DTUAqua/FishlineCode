@@ -92,6 +92,9 @@ namespace Babelfisk.BusinessLogic.Settings
             if (!_dic.ContainsKey("Any:SDSamples"))
                 _dic.Add("Any:SDSamples", new Dictionary<string, DataGridColumnSettings>());
 
+            if (!_dic.ContainsKey("Any:Stomach"))
+                _dic.Add("Any:Stomach", new Dictionary<string, DataGridColumnSettings>());
+
             InitializeSpeciesListHVNDefaults();
             InitializeSpeciesListVIDDefaults();
             InitializeSpeciesListSØSDefaults();
@@ -105,6 +108,85 @@ namespace Babelfisk.BusinessLogic.Settings
             InitializeREKSFRepDefaults();
             InitializeSDSelectAnimalsDefaults();
             InitializeSDSamplesDefaults();
+            InitializeStomachDefaults();
+        }
+
+        private void InitializeStomachDefaults()
+        {
+            var speciesList = _dic["Any:Stomach"];
+            int intSorting = 0;
+
+            string name = "PreySpeciesGroup";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Byttedyrsgruppe";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreySpecies";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Bytteart";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyDigestionStage";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Grad af fordøjelse";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyNumber";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Antal";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyLength";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Længde";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyLengthMeasureType";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Længdemålingstype";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyLengthMeasureUnit";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Længdeenhed";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "PreyWeight";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Vægt (g)";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "StomachRemark";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Bemærkning";
+            speciesList[name].Sorting = intSorting++;
         }
 
         private void InitializeSDSamplesDefaults()
@@ -1320,6 +1402,14 @@ namespace Babelfisk.BusinessLogic.Settings
             speciesList[name].ColumnUIName = "Gen. bes.";
             speciesList[name].Sorting = intSorting++;
 
+            name = "Stomach";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Maveindhold";
+            speciesList[name].Sorting = intSorting++;
+
             name = "AquaDotsStatus";
             if (!speciesList.ContainsKey(name))
                 speciesList.Add(name, new DataGridColumnSettings(name, this));
@@ -1511,6 +1601,14 @@ namespace Babelfisk.BusinessLogic.Settings
             speciesList[name].ColumnUIName = "Gen. bes.";
             speciesList[name].Sorting = intSorting++;
 
+            name = "Stomach";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Maveindhold";
+            speciesList[name].Sorting = intSorting++;
+
             name = "AquaDotsStatus";
             if (!speciesList.ContainsKey(name))
                 speciesList.Add(name, new DataGridColumnSettings(name, this));
@@ -1687,6 +1785,14 @@ namespace Babelfisk.BusinessLogic.Settings
             speciesList[name].ColumnUIName = "Referencer";
             speciesList[name].Sorting = intSorting++;
 
+            name = "Stomach";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Maveindhold";
+            speciesList[name].Sorting = intSorting++;
+
             name = "AquaDotsStatus";
             if (!speciesList.ContainsKey(name))
                 speciesList.Add(name, new DataGridColumnSettings(name, this));
@@ -1860,6 +1966,14 @@ namespace Babelfisk.BusinessLogic.Settings
 
             speciesList[name].DefaultIsVisible = true;
             speciesList[name].ColumnUIName = "Referencer";
+            speciesList[name].Sorting = intSorting++;
+
+            name = "Stomach";
+            if (!speciesList.ContainsKey(name))
+                speciesList.Add(name, new DataGridColumnSettings(name, this));
+
+            speciesList[name].DefaultIsVisible = true;
+            speciesList[name].ColumnUIName = "Maveindhold";
             speciesList[name].Sorting = intSorting++;
 
             name = "AquaDotsStatus";

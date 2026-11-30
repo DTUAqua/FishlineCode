@@ -656,6 +656,7 @@
     <Compile Include="SprattusEntityExtensions\L_Bottomtype.cs" />
     <Compile Include="SprattusEntityExtensions\L_BroodingPhase.cs" />
     <Compile Include="SprattusEntityExtensions\L_CatchRegistration.cs" />
+    <Compile Include="SprattusEntityExtensions\L_DigestionStage.cs" />
     <Compile Include="SprattusEntityExtensions\L_EdgeStructure.cs" />
     <Compile Include="SprattusEntityExtensions\L_FisheryType.cs" />
     <Compile Include="SprattusEntityExtensions\L_GearDisruption.cs" />
@@ -701,6 +702,7 @@
     <Compile Include="SprattusEntityExtensions\L_SizeSortingDFU.cs" />
     <Compile Include="SprattusEntityExtensions\L_SizeSortingEU.cs" />
     <Compile Include="SprattusEntityExtensions\L_Species.cs" />
+    <Compile Include="SprattusEntityExtensions\L_SpeciesGroup.cs" />
     <Compile Include="SprattusEntityExtensions\L_SpeciesRegistration.cs" />
     <Compile Include="SprattusEntityExtensions\L_StatisticalRectangle.cs" />
     <Compile Include="SprattusEntityExtensions\L_Stock.cs" />

@@ -276,6 +276,8 @@ namespace Babelfisk.ViewModels.Lookup
                                 //LookupColumn.Create("Aqua-base kode", "dfuFisk_Code", false, new System.Windows.Controls.DataGridLength(60, DataGridLengthUnitType.Auto)),
                                   //LookupColumn.Create("Tsn", "tsn", false, new System.Windows.Controls.DataGridLength(80, DataGridLengthUnitType.Auto)),
                                   LookupColumn.Create("Aphia id", "aphiaID", false, new System.Windows.Controls.DataGridLength(70, DataGridLengthUnitType.Auto), null, LookupColumn.LookupColumnType.TextBox, ""),
+                                  ComboboxLookupColumn.Create("Artsgruppe, general", "speciesGroupId", false, "SpeciesGroups", "UIDisplay", "L_speciesGroupId", "L_SpeciesGroupDisplay", new System.Windows.Controls.DataGridLength(130)),
+                                  ComboboxLookupColumn.Create("Artsgruppe, maver", "preySpeciesGroupId", false, "SpeciesGroups", "UIDisplay", "L_speciesGroupId", "L_PreySpeciesGroupDisplay", new System.Windows.Controls.DataGridLength(130)),
                                   ComboboxLookupColumn.Create("Standard længdemålingstype", "standardLengthMeasureTypeId", false, "LengthMeasureTypes", "UIDisplay", "L_lengthMeasureTypeId", "L_StandardLengthMeasureDisplay", new System.Windows.Controls.DataGridLength(130)),
                                   LookupColumn.Create("Min. længde (mm)", "lengthMin", false, new System.Windows.Controls.DataGridLength(100, DataGridLengthUnitType.Auto), null, LookupColumn.LookupColumnType.TextBox, ""),
                                   LookupColumn.Create("Max. længde (mm)", "lengthMax", false, new System.Windows.Controls.DataGridLength(100, DataGridLengthUnitType.Auto), null, LookupColumn.LookupColumnType.TextBox, ""),
@@ -613,6 +615,18 @@ namespace Babelfisk.ViewModels.Lookup
                                  LookupColumn.Create("Mave", "showInStomach", false, new DataGridLength(100), null, LookupColumn.LookupColumnType.CheckBox)
                                  ));
 
+            _lstAllLookupTypes.Add(new LookupType("Fordøjelsesgrad", typeof(L_DigestionStage), null, null,
+                     LookupColumn.Create("Fordøjelsesgrad", "digestionStage", false, new System.Windows.Controls.DataGridLength(150)),
+                     LookupColumn.Create("Beskrivelse", "description", false, new DataGridLength(150, DataGridLengthUnitType.Star)),
+                     LookupColumn.Create("Nummer", "num", false, new System.Windows.Controls.DataGridLength(80)),
+                     LookupColumn.Create("ICES kode", "digestionStageICES", false, new System.Windows.Controls.DataGridLength(80))
+                     ));
+
+            _lstAllLookupTypes.Add(new LookupType("Artsgrupper", typeof(L_SpeciesGroup), null, null,
+                     LookupColumn.Create("Artsgruppe", "speciesGroup", false, new System.Windows.Controls.DataGridLength(150)),
+                     LookupColumn.Create("Beskrivelse", "description", false, new DataGridLength(150, DataGridLengthUnitType.Star))
+                     ));
+
             _lstAllLookupTypes.Add(new LookupType("Træktidsbemærkning", typeof(L_GearDisruption), null, null,
                              LookupColumn.Create("Træktidsbemærkning", "gearDisruption", false, new System.Windows.Controls.DataGridLength(180)),
                              LookupColumn.Create("ICES kode", "codeICES", false, new DataGridLength(80)),
@@ -707,10 +721,13 @@ namespace Babelfisk.ViewModels.Lookup
         {
             var lTreat = lm.GetLookups(typeof(L_TreatmentFactorGroup));
             var lLMTypes = lm.GetLookups(typeof(L_LengthMeasureType));
+            var lSpeciesGroups = lm.GetLookups(typeof(L_SpeciesGroup));
 
             L_Species.TreatmentFactors = lTreat.OfType<L_TreatmentFactorGroup>().OrderBy(x => x.UIDisplay).ToList();
 
             L_Species.LengthMeasureTypes = lLMTypes.OfType<L_LengthMeasureType>().OrderBy(x => x.num).ThenBy(x => x.UIDisplay).ToList();
+
+            L_Species.SpeciesGroups = lSpeciesGroups.OfType<L_SpeciesGroup>().OrderBy(x => x.UIDisplay).ToList();
         }
 
         private void LoadVisualStockLists(Babelfisk.BusinessLogic.LookupManager lm)

@@ -43,6 +43,9 @@ namespace Babelfisk.Service
         SpeciesList GetSpeciesListFromId(int intSpeciesListId, string[] arrIncludes);
 
         [OperationContract]
+        Animal GetAnimalFromId(int intAnimalId, string[] arrIncludes);
+
+        [OperationContract]
         SubSample GetSubSampleFromId(int intSubSampleId);
 
         [OperationContract]
@@ -77,6 +80,9 @@ namespace Babelfisk.Service
 
         [OperationContract]
         DatabaseOperationResult SaveLavSFItems(SpeciesList sl, List<LavSFTransferItem> lstItems);
+
+        [OperationContract]
+        DatabaseOperationResult SaveStomachs(int intSubSampleId, int intAnimalId, AnimalInfo ai, List<Stomach> lstStomachs);
 
         [OperationContract]
         DatabaseOperationResult SaveCruiseToDataWarehouse(byte[] arrCruise, byte[] arrMessages, bool blnDeleteCruiseBeforeInsert, ref List<Babelfisk.Warehouse.DWMessage> lstMessagesNew);

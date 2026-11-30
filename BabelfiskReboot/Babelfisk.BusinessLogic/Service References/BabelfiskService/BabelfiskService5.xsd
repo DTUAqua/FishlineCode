@@ -157,6 +157,7 @@
       <xs:element minOccurs="0" name="OtolithReadingRemarkId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="SDAnnotationId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="SDSampleId" type="xs:int" />
+      <xs:element minOccurs="0" name="ShouldAssignAge" type="xs:boolean" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SDAnimalAgeItem" nillable="true" type="tns:SDAnimalAgeItem" />

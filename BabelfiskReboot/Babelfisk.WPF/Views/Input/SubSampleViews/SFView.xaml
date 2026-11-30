@@ -822,6 +822,28 @@
 
                     </aCtrls:AncDataGridTemplateColumn>
 
+                    <!-- Stomach row column -->
+                    <aCtrls:AncDataGridTemplateColumn HeaderTemplate="{StaticResource ResourceKey=GridColumnHeaderImageRightBorder}" CellStyle="{StaticResource NoTabStopCellStyle}" Width="25" Visibility="{Binding Path=Data.SubSampleTypeString, Source={StaticResource proxyContextSubSample}, Converter={StaticResource ResourceKey=cColumnMapToVisibility}, ConverterParameter='SingleFish|Stomach'}" >
+                      <aCtrls:AncDataGridTemplateColumn.Header>
+                        <Image Source="pack://application:,,,/Resources/Images/Treeview/mave_grå.png" Tag="{Binding Path=DataContext, ElementName=uCtrl}"
+                           ToolTip="Maveindhold"
+                           Opacity="1.0" ToolTipService.ShowDuration="60000" 
+                           Height="15" Margin="0,0,0,0" VerticalAlignment="Center" >
+                        </Image>
+                      </aCtrls:AncDataGridTemplateColumn.Header>
+                      <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                          <Button Template="{StaticResource ResourceKey=imageButton}" BorderBrush="LightGray"
+                                                  IsEnabled="{Binding Path=CanShowStomach}"
+                                                  CommandParameter="{Binding .}"
+                                                  Command="{Binding Path=DataContext.ShowStomachCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" >
+                            <Image Source="pack://application:,,,/Resources/Images/Treeview/Pencil_blue.ico"  ToolTip="Vis maveindhold"
+                                                     Margin="3" VerticalAlignment="Center" HorizontalAlignment="Center"  Height="14" />
+                          </Button>
+                        </DataTemplate>
+                      </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                    </aCtrls:AncDataGridTemplateColumn>
+
                     <!-- AquaDots status -->
                     <aCtrls:AncDataGridTemplateColumn HeaderTemplate="{StaticResource ResourceKey=GridColumnHeaderImageRightBorder}" CellStyle="{StaticResource DisabledCellStyle}" Width="25" Visibility="{Binding Path=Data.SubSampleTypeString, Source={StaticResource proxyContextSubSample}, Converter={StaticResource ResourceKey=cColumnMapToVisibility}, ConverterParameter='SingleFish|AquaDotsStatus'}" >
                         <aCtrls:AncDataGridTemplateColumn.Header>

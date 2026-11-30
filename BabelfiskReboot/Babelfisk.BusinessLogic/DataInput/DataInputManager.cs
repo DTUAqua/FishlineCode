@@ -39,6 +39,10 @@ namespace Babelfisk.BusinessLogic.DataInput
                         res = (sv as IDataInput).GetSpeciesListFromId(intId, include);
                         break;
 
+                    case "Animal":
+                        res = (sv as IDataInput).GetAnimalFromId(intId, include);
+                        break;
+
                     case "SubSample":
                         res = (sv as IDataInput).GetSubSampleFromId(intId);
                         break;
@@ -454,6 +458,31 @@ namespace Babelfisk.BusinessLogic.DataInput
                 var arr = lstLavSFItems.ToArray<LavSFTransferItem>();
 
                 var res = (sv as IDataInput).SaveLavSFItems(sl, arr);
+
+                sv.Close();
+
+                return res;
+            }
+            catch (Exception e)
+            {
+                sv.Abort();
+                Anchor.Core.Loggers.Logger.LogError(e);
+                throw e;
+            }
+        }
+
+
+        public DatabaseOperationResult SaveStomachs(int intSubSampleId, int intAnimalId, AnimalInfo ai, List<Stomach> lstStomachs)
+        {
+            var sv = DataClientFactory.CreateDataInputClient();
+
+            try
+            {
+                sv.SupplyCredentials();
+
+                var arr = lstStomachs.ToArray<Stomach>();
+
+                var res = (sv as IDataInput).SaveStomachs(intSubSampleId, intAnimalId, ai, arr);
 
                 sv.Close();
 

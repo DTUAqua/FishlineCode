@@ -342,6 +342,9 @@
     <Compile Include="Views\Input\SubSampleViews\SFView.xaml.cs">
       <DependentUpon>SFView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Input\SubSampleViews\StomachView.xaml.cs">
+      <DependentUpon>StomachView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Input\SubSampleViews\SubSampleSelectionsView.xaml.cs">
       <DependentUpon>SubSampleSelectionsView.xaml</DependentUpon>
     </Compile>
@@ -625,6 +628,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Input\SubSampleViews\StomachView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\Input\SubSampleViews\SubSampleSelectionsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -860,6 +867,8 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Resource Include="Resources\Images\Treeview\mave_grå.png" />
+    <Resource Include="Resources\Images\Treeview\mave_rød.png" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -1131,7 +1140,6 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  
   <!--<Target Name="AfterCompile" Condition="'$(Configuration)' == 'Release' ">
     <Exec Command="&quot;C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\signtool.exe&quot; sign /tr http://timestamp.digicert.com /fd sha256 /td sha256 /n &quot;Anchor Lab K/S&quot; /a &quot;$(ProjectDir)obj\$(ConfigurationName)\$(TargetFileName)&quot;" />
   </Target>-->

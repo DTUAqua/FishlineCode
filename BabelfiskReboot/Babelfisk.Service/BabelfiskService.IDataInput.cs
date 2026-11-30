@@ -1321,6 +1321,21 @@ namespace Babelfisk.Service
         }
 
 
+        public Animal GetAnimalFromId(int intAnimalId, string[] arrIncludes)
+        {
+            using (var ctx = new SprattusContainer())
+            {
+                ctx.Connection.Open();
+                ctx.ApplyTransactionIsolationLevel(System.Transactions.IsolationLevel.ReadUncommitted);
+
+                var a = ctx.Animal.Include(arrIncludes)
+                           .Where(x => x.animalId == intAnimalId).FirstOrDefault();
+
+                return a;
+            }
+        }
+
+
         public SubSample GetSubSampleFromId(int intSubSampleId)
         {
             using (var ctx = new SprattusContainer())
@@ -1641,6 +1656,81 @@ namespace Babelfisk.Service
                 string strMsg = "Exception thrown in SaveLavSFItems with message: " + ex.Message;
 
                 return new DatabaseOperationResult(DatabaseOperationStatus.UnexpectedException, strMsg);
+            }
+        }
+
+
+        public DatabaseOperationResult SaveStomachs(int intSubSampleId, int intAnimalId, AnimalInfo ai, List<Stomach> lstStomachs)
+        {
+            try
+            {
+                using (SprattusContainer ctx = new SprattusContainer())
+                {
+                    ctx.Connection.Open();
+                    ctx.ApplyTransactionIsolationLevel(System.Transactions.IsolationLevel.ReadUncommitted);
+                    using (TransactionScope scope = new TransactionScope())
+                    {
+                        if (ai != null)
+                            SaveAnimalInfo(ctx, ai, intAnimalId);
+
+                        //Delete stomachs first, so new stomachs can reuse their preyNum.
+                        foreach (var s in lstStomachs.Where(x => x.ChangeTracker.State == ObjectState.Deleted))
+                            SaveStomach(ctx, s, intAnimalId);
+
+                        foreach (var s in lstStomachs.Where(x => x.ChangeTracker.State != ObjectState.Deleted))
+                            SaveStomach(ctx, s, intAnimalId);
+
+                        scope.Complete();
+                    }
+
+                    AddCruiseBySubSampleIdToDataWarehouseTransferQueue(ctx, intSubSampleId);
+                }
+                return DatabaseOperationResult.CreateSuccessResult();
+            }
+            catch (OptimisticConcurrencyException ocex)
+            {
+                string strMsg = "OptimisticConcurrencyException thrown in SaveStomachs with message: " + ocex.Message;
+
+                return new DatabaseOperationResult(DatabaseOperationStatus.ConcurrencyException, strMsg);
+            }
+            catch (UpdateException uex)
+            {
+                string strMsg = "UpdateException thrown in SaveStomachs with message: " + uex.Message + ", Innerexception: " + (uex.InnerException != null ? uex.InnerException.Message : "");
+
+                return new DatabaseOperationResult(DatabaseOperationStatus.DuplicateRecordException, strMsg);
+            }
+            catch (Exception ex)
+            {
+                string strMsg = "Exception thrown in SaveStomachs with message: " + ex.Message;
+
+                return new DatabaseOperationResult(DatabaseOperationStatus.UnexpectedException, strMsg);
+            }
+        }
+
+
+        private void SaveStomach(SprattusContainer ctx, Stomach s, int intAnimalId)
+        {
+            if (s.ChangeTracker.State != ObjectState.Unchanged)
+            {
+                if (s.animalId != intAnimalId && s.ChangeTracker.State != ObjectState.Deleted)
+                    s.animalId = intAnimalId;
+
+                Stomach sNewEdit = null;
+                if (s.ChangeTracker.State != ObjectState.Added)
+                    sNewEdit = ctx.Stomach.Where(x => x.stomachId == s.stomachId).FirstOrDefault();
+
+                if (s.ChangeTracker.State == ObjectState.Deleted && sNewEdit != null)
+                    ctx.DeleteObject(sNewEdit);
+                else
+                {
+                    if (sNewEdit == null)
+                        sNewEdit = new Stomach();
+
+                    s.CopyEntityValueTypesTo(sNewEdit);
+                    ctx.Stomach.ApplyChanges(sNewEdit);
+                }
+
+                ctx.SaveChangesAndHandleOptimisticConcurrency(OverwritingMethod.ClientWins);
             }
         }
 

@@ -114,6 +114,24 @@ namespace Babelfisk.ViewModels.Input
         }
 
 
+        public SpeciesListViewModel SpeciesListViewModel
+        {
+            get { return _speciesListViewModel; }
+        }
+
+
+        public int SpeciesListId
+        {
+            get { return _intSpeciesListId; }
+        }
+
+
+        public SubSampleType SubSampleType
+        {
+            get { return _enmSubSampleType; }
+        }
+
+
         public string TripType
         {
             get { return _trip == null ? null : _trip.tripType; }

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Anchor.Core;
+using Anchor.Core.Comparers;
+using Babelfisk.Entities;
+using Babelfisk.Entities.Sprattus;
+using Microsoft.Practices.Prism.Commands;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Babelfisk.Entities;
-using Babelfisk.Entities.Sprattus;
-using Anchor.Core;
-using Anchor.Core.Comparers;
 using System.Windows.Input;
 
 namespace Babelfisk.ViewModels.Input
@@ -20,6 +21,8 @@ namespace Babelfisk.ViewModels.Input
 
         private List<Maturity> _lstMaturity;
 
+        private DelegateCommand<AnimalItem> _cmdShowStomach;
+        private DelegateCommand _cmdSelectedStomach;
 
         #region Properties
 
@@ -146,8 +149,47 @@ namespace Babelfisk.ViewModels.Input
 
         #endregion
 
+        #region Commands
 
+        public DelegateCommand<AnimalItem> ShowStomachCommand
+        {
+            get
+            {
+                if (_cmdShowStomach == null)
+                    _cmdShowStomach = new DelegateCommand<AnimalItem>(param => ShowStomach(param));
 
+                return _cmdShowStomach;
+            }
+        }
+
+        public DelegateCommand SelectedStomachCommand
+        {
+            get { return _cmdSelectedStomach ?? (_cmdSelectedStomach = new DelegateCommand(() => ShowStomach(SelectedItem), () => CanExecuteSelectedStomachCommand())); }
+        }
+
+        private bool CanExecuteSelectedStomachCommand()
+        {
+            return SelectedItem != null && SelectedItem.CanShowStomach;
+        }
+
+        private void ShowStomach(AnimalItem item)
+        {
+            if (item == null || !item.CanShowStomach)
+                return;
+
+            var vm = new StomachViewModel(item.AnimalEntity.animalId, _parent);
+
+            AppRegionManager.LoadViewFromViewModel(RegionName.MainRegion, vm);
+        }
+
+        #endregion
+
+        protected override void SelectedAnimalItemChanged(AnimalItem oldItem, AnimalItem newItem)
+        {
+            base.SelectedAnimalItemChanged(oldItem, newItem);
+
+            SelectedStomachCommand.RaiseCanExecuteChanged();
+        }
 
         public SFViewModel(SubSampleViewModel parent, SubSampleType enmSubSampleType)
             : base(parent)

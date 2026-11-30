@@ -67,6 +67,9 @@ namespace Babelfisk.Service
     [ServiceKnownType(typeof(L_SDOtolithDescription))]
     [ServiceKnownType(typeof(L_SDPreparationMethod))]
     [ServiceKnownType(typeof(L_StomachStatus))]
+    [ServiceKnownType(typeof(L_DigestionStage))]
+    [ServiceKnownType(typeof(L_SpeciesGroup))]
+
     [ServiceContract(SessionMode = SessionMode.NotAllowed)]
     public interface IOffline
     {

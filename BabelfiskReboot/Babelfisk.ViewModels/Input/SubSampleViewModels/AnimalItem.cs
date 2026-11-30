@@ -1004,6 +1004,15 @@ namespace Babelfisk.ViewModels.Input
             get { return !BusinessLogic.Settings.Settings.Instance.OfflineStatus.IsOffline || IsNew || (IsLoading || (_animalEntity != null && _animalEntity.OfflineState == ObjectState.Added)); }
         }
 
+
+        /// <summary>
+        /// Stomach content can only be registered online and on single fish saved in the database.
+        /// </summary>
+        public bool CanShowStomach
+        {
+            get { return !BusinessLogic.Settings.Settings.Instance.OfflineStatus.IsOffline && _animalEntity != null && _animalEntity.ChangeTracker.State != ObjectState.Added; }
+        }
+
         #endregion
 
 

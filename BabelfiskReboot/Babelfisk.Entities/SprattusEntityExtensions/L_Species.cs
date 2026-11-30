@@ -12,6 +12,10 @@ namespace Babelfisk.Entities.Sprattus
 
         private static Dictionary<int, L_LengthMeasureType> _dicLengthMeasureTypes = null;
 
+        private static List<L_SpeciesGroup> _lstSpeciesGroups;
+
+        private static Dictionary<int, L_SpeciesGroup> _dicSpeciesGroups = null;
+
         public static List<L_TreatmentFactorGroup> TreatmentFactors
         {
             get { return _lstTreatmentFactors; }
@@ -27,6 +31,17 @@ namespace Babelfisk.Entities.Sprattus
                 if (value != null)
                     _dicLengthMeasureTypes = value.ToDictionary(x => x.L_lengthMeasureTypeId);
 
+            }
+        }
+
+        public static List<L_SpeciesGroup> SpeciesGroups
+        {
+            get { return _lstSpeciesGroups; }
+            set
+            {
+                _lstSpeciesGroups = value;
+                if (value != null)
+                    _dicSpeciesGroups = value.ToDictionary(x => x.L_speciesGroupId);
             }
         }
 
@@ -71,6 +86,30 @@ namespace Babelfisk.Entities.Sprattus
         public string StandardLengthMeasureType
         {
             get { return L_StandardLengthMeasureType == null ? null : L_StandardLengthMeasureType.lengthMeasureType; }
+        }
+
+
+        public string L_SpeciesGroupDisplay
+        {
+            get
+            {
+                if (_dicSpeciesGroups == null || !speciesGroupId.HasValue || !_dicSpeciesGroups.ContainsKey(speciesGroupId.Value))
+                    return "";
+
+                return _dicSpeciesGroups[speciesGroupId.Value].UIDisplay;
+            }
+        }
+
+
+        public string L_PreySpeciesGroupDisplay
+        {
+            get
+            {
+                if (_dicSpeciesGroups == null || !preySpeciesGroupId.HasValue || !_dicSpeciesGroups.ContainsKey(preySpeciesGroupId.Value))
+                    return "";
+
+                return _dicSpeciesGroups[preySpeciesGroupId.Value].UIDisplay;
+            }
         }
 
 

@@ -84,7 +84,10 @@ namespace Babelfisk.BusinessLogic
                                                             typeof(L_SDOtolithDescription),
                                                             typeof(L_SDPreparationMethod),
                                                             typeof(L_Stock),
-                                                            typeof(L_StomachStatus)
+                                                            typeof(L_StomachStatus),
+                                                            typeof(L_DigestionStage),
+                                                            typeof(L_SpeciesGroup)
+
 
         };
         #endregion

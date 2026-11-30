@@ -114,6 +114,8 @@
     <Compile Include="Input\SubSampleViewModels\LAVViewModel.cs" />
     <Compile Include="Input\SubSampleViewModels\REKSFViewModel.cs" />
     <Compile Include="Input\SubSampleViewModels\SFViewModel.cs" />
+    <Compile Include="Input\SubSampleViewModels\StomachItem.cs" />
+    <Compile Include="Input\SubSampleViewModels\StomachViewModel.cs" />
     <Compile Include="Input\SubSampleViewModels\SubSampleViewModel.cs" />
     <Compile Include="Input\TripHVNViewModel.cs" />
     <Compile Include="Input\TripViewModel.cs" />
@@ -209,7 +211,6 @@
       <Name>Babelfisk.Warehouse</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

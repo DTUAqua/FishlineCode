@@ -526,6 +526,14 @@ namespace Babelfisk.Service
                     ctx.L_StomachStatus.ApplyChanges(obj as L_StomachStatus);
                     break;
 
+                case "L_DigestionStage":
+                    ctx.L_DigestionStage.ApplyChanges(obj as L_DigestionStage);
+                    break;
+
+                case "L_SpeciesGroup":
+                    ctx.L_SpeciesGroup.ApplyChanges(obj as L_SpeciesGroup);
+                    break;
+
                 case "L_GearDisruption":
                     ctx.L_GearDisruption.ApplyChanges(obj as L_GearDisruption);
                     break;

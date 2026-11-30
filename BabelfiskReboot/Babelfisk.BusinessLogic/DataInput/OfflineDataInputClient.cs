@@ -157,7 +157,13 @@ namespace Babelfisk.BusinessLogic.DataInput
             return sl;
         }
 
-       
+
+        public Entities.Sprattus.Animal GetAnimalFromId(int intAnimalId, string[] arrIncludes)
+        {
+            throw new NotImplementedException();
+        }
+
+
         public Entities.Sprattus.SubSample GetSubSampleFromId(int intSubSampleId)
         {
             Trip t = DataRetrieval.OfflineDataRetrievalClient.GetTripEntityFromSubSampleId(intSubSampleId);
@@ -814,6 +820,12 @@ namespace Babelfisk.BusinessLogic.DataInput
 
 
         public DatabaseOperationResult SaveCruiseToDataWarehouse(byte[] arrCruise, byte[] arrMessages, bool blnDeleteCruiseBeforeInsert, ref Warehouse.DWMessage[] lstMessagesNew)
+        {
+            throw new NotImplementedException();
+        }
+
+
+        public DatabaseOperationResult SaveStomachs(int intSubSampleId, int intAnimalId, AnimalInfo ai, Stomach[] lstStomachs)
         {
             throw new NotImplementedException();
         }

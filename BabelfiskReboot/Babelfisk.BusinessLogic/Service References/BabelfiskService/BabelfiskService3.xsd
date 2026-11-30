@@ -122,8 +122,10 @@
           <xs:element minOccurs="0" name="AnimalInfo" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="L_BroodingPhase" nillable="true" type="tns:L_BroodingPhase" />
+          <xs:element minOccurs="0" name="L_LengthMeasureType" nillable="true" type="tns:L_LengthMeasureType" />
           <xs:element minOccurs="0" name="L_LengthMeasureUnit" nillable="true" type="tns:L_LengthMeasureUnit" />
           <xs:element minOccurs="0" name="L_SexCode" nillable="true" type="tns:L_SexCode" />
+          <xs:element minOccurs="0" name="Stomachs" nillable="true" type="tns:TrackableCollectionOfStomach_PnZ2KOgA" />
           <xs:element minOccurs="0" name="SubSample" nillable="true" type="tns:SubSample" />
           <xs:element minOccurs="0" name="animalId" type="xs:int" />
           <xs:element minOccurs="0" name="broodingPhase" nillable="true" type="xs:string" />
@@ -132,6 +134,7 @@
           <xs:element minOccurs="0" name="dfuBase_lfRecordId" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="individNum" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="length" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="lengthMeasureTypeId" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="lengthMeasureUnit" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="number" type="xs:int" />
           <xs:element minOccurs="0" name="otolithFinScale" nillable="true" type="xs:boolean" />
@@ -322,6 +325,7 @@
       <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="otolithReadingRemark" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="transAgeFromAquaDotsToFishLine" type="xs:boolean" />
     </xs:sequence>
     <xs:attribute ref="ser:Id" />
     <xs:attribute ref="ser:Ref" />
@@ -402,6 +406,7 @@
       <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q5:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="Age" nillable="true" type="tns:TrackableCollectionOfAge_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="AnimalInfo" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="Cruise" nillable="true" type="tns:TrackableCollectionOfCruise_PnZ2KOgA" />
           <xs:element minOccurs="0" name="Cruise1" nillable="true" type="tns:TrackableCollectionOfCruise_PnZ2KOgA" />
@@ -430,19 +435,349 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="DFUPerson" nillable="true" type="tns:DFUPerson" />
-  <xs:complexType name="TrackableCollectionOfCruise_PnZ2KOgA">
+  <xs:complexType name="TrackableCollectionOfAnimalInfo_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
         <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="Cruise" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+          <GenericParameter Name="AnimalInfo" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
         </GenericType>
       </xs:appinfo>
     </xs:annotation>
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Cruise" nillable="true" type="tns:Cruise" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AnimalInfo" nillable="true" type="tns:AnimalInfo" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="TrackableCollectionOfCruise_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfCruise_PnZ2KOgA" />
+  <xs:element name="TrackableCollectionOfAnimalInfo_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
+  <xs:complexType name="AnimalInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q6:OfflineEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Animal" nillable="true" type="tns:Animal" />
+          <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+          <xs:element minOccurs="0" name="Fat" nillable="true" type="tns:Fat" />
+          <xs:element minOccurs="0" name="I1" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="L_Parasite" nillable="true" type="tns:L_Parasite" />
+          <xs:element minOccurs="0" name="L_StomachStatusFirstEvaluation" nillable="true" type="tns:L_StomachStatus" />
+          <xs:element minOccurs="0" name="L_StomachStatusSecondEvaluation" nillable="true" type="tns:L_StomachStatus" />
+          <xs:element minOccurs="0" name="Maturity" nillable="true" type="tns:Maturity" />
+          <xs:element minOccurs="0" name="R_AnimalInfoReference" nillable="true" type="tns:TrackableCollectionOfR_AnimalInfoReference_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="StomachHandler" nillable="true" type="tns:DFUPerson" />
+          <xs:element minOccurs="0" name="animalId" type="xs:int" />
+          <xs:element minOccurs="0" name="animalInfoId" type="xs:int" />
+          <xs:element minOccurs="0" name="fatId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="heigth" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="maturityId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="netPlaceHorisontal" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="netPlaceVertical" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="numVertebra" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="parasiteId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="pictureReference" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="remark" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="stomachHandlerId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="stomachStatusFirstEvaluationId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="stomachStatusSecondEvaluationId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="weightGonads" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="weightGutted" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="weightLiver" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="width" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AnimalInfo" nillable="true" type="tns:AnimalInfo" />
+  <xs:complexType name="Fat">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AnimalInfo" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_FatIndexMethod" nillable="true" type="tns:L_FatIndexMethod" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fatId" type="xs:int" />
+      <xs:element minOccurs="0" name="fatIndex" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fatIndexMethod" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="Fat" nillable="true" type="tns:Fat" />
+  <xs:complexType name="L_FatIndexMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="Fat" nillable="true" type="tns:TrackableCollectionOfFat_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="L_fatIndexMethodId" type="xs:int" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fatIndexMethod" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_FatIndexMethod" nillable="true" type="tns:L_FatIndexMethod" />
+  <xs:complexType name="TrackableCollectionOfFat_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Fat" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Fat" nillable="true" type="tns:Fat" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfFat_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfFat_PnZ2KOgA" />
+  <xs:complexType name="SDFile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="SDAnnotation" nillable="true" type="tns:TrackableCollectionOfSDAnnotation_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="SDSample" nillable="true" type="tns:SDSample" />
+      <xs:element minOccurs="0" name="displayName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fileName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="imageHeight" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="imageWidth" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="path" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="scale" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="sdFileGuid" type="ser:guid" />
+      <xs:element minOccurs="0" name="sdFileId" type="xs:int" />
+      <xs:element minOccurs="0" name="sdSampleId" type="xs:int" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="SDFile" nillable="true" type="tns:SDFile" />
+  <xs:complexType name="SDSample">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DFUPerson" nillable="true" type="tns:DFUPerson" />
+      <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
+      <xs:element minOccurs="0" name="L_EdgeStructure" nillable="true" type="tns:L_EdgeStructure" />
+      <xs:element minOccurs="0" name="L_MaturityIndexMethod" nillable="true" type="tns:L_MaturityIndexMethod" />
+      <xs:element minOccurs="0" name="L_OtolithReadingRemark" nillable="true" type="tns:L_OtolithReadingRemark" />
+      <xs:element minOccurs="0" name="L_SDLightType" nillable="true" type="tns:L_SDLightType" />
+      <xs:element minOccurs="0" name="L_SDOtolithDescription" nillable="true" type="tns:L_SDOtolithDescription" />
+      <xs:element minOccurs="0" name="L_SDPreparationMethod" nillable="true" type="tns:L_SDPreparationMethod" />
+      <xs:element minOccurs="0" name="L_SexCode" nillable="true" type="tns:L_SexCode" />
+      <xs:element minOccurs="0" name="L_Species" nillable="true" type="tns:L_Species" />
+      <xs:element minOccurs="0" name="L_StatisticalRectangle" nillable="true" type="tns:L_StatisticalRectangle" />
+      <xs:element minOccurs="0" name="L_Stock" nillable="true" type="tns:L_Stock" />
+      <xs:element minOccurs="0" name="Maturity" nillable="true" type="tns:Maturity" />
+      <xs:element minOccurs="0" name="SDEvent" nillable="true" type="tns:SDEvent" />
+      <xs:element minOccurs="0" name="SDFile" nillable="true" type="tns:TrackableCollectionOfSDFile_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="animalId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="catchDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="comments" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="createdById" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="createdByUserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="createdTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="cruise" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="edgeStructure" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="fishLengthMM" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="fishWeightG" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="importStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="latitude" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="longitude" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="maturityId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="maturityIndexMethod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="modifiedTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="otolithReadingRemarkId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="readOnly" type="xs:boolean" />
+      <xs:element minOccurs="0" name="sdEventId" type="xs:int" />
+      <xs:element minOccurs="0" name="sdLightTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="sdOtolithDescriptionId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="sdPreparationMethodId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="sdSampleGuid" type="ser:guid" />
+      <xs:element minOccurs="0" name="sdSampleId" type="xs:int" />
+      <xs:element minOccurs="0" name="sexCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="speciesCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="station" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="statisticalRectangle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="stockId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="trip" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="SDSample" nillable="true" type="tns:SDSample" />
+  <xs:complexType name="L_DFUArea">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DFUSubArea" nillable="true" type="tns:TrackableCollectionOfDFUSubArea_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="L_DFUArea1" nillable="true" type="tns:TrackableCollectionOfL_DFUArea_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="L_DFUArea2" nillable="true" type="tns:L_DFUArea" />
+      <xs:element minOccurs="0" name="L_DFUAreaId" type="xs:int" />
+      <xs:element minOccurs="0" name="R_StockSpeciesArea" nillable="true" type="tns:TrackableCollectionOfR_StockSpeciesArea_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="SDEvent" nillable="true" type="tns:TrackableCollectionOfSDEvent_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="areaICES" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="areaNES" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="parentDFUArea" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
+  <xs:complexType name="TrackableCollectionOfDFUSubArea_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="DFUSubArea" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DFUSubArea" nillable="true" type="tns:DFUSubArea" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfDFUSubArea_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfDFUSubArea_PnZ2KOgA" />
+  <xs:complexType name="DFUSubArea">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
+      <xs:element minOccurs="0" name="SubAreaType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="dfuSubAreaId" type="xs:int" />
+      <xs:element minOccurs="0" name="eastDefinitionLongitudeDec" type="xs:decimal" />
+      <xs:element minOccurs="0" name="eastDefinitionLongitudeText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="northDefinitionLatitudeDec" type="xs:decimal" />
+      <xs:element minOccurs="0" name="northDefinitionLatitudeText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="southDefinitionLatitudeDec" type="xs:decimal" />
+      <xs:element minOccurs="0" name="southDefinitionLatitudeText" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="westDefinitionLongitudeDec" type="xs:decimal" />
+      <xs:element minOccurs="0" name="westDefinitionLongitudeText" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="DFUSubArea" nillable="true" type="tns:DFUSubArea" />
+  <xs:complexType name="Sample">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q7:OfflineEntity">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+          <xs:element minOccurs="0" name="DFUPerson" nillable="true" type="tns:DFUPerson" />
+          <xs:element minOccurs="0" name="DFUPerson1" nillable="true" type="tns:DFUPerson" />
+          <xs:element minOccurs="0" name="Est_Strata" nillable="true" type="tns:TrackableCollectionOfEst_Strata_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="HVN_geartype" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="L_CatchRegistration" nillable="true" type="tns:L_CatchRegistration" />
+          <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
+          <xs:element minOccurs="0" name="L_FishingActivityCategory" nillable="true" type="tns:L_FishingActivityCategory" />
+          <xs:element minOccurs="0" name="L_Gear" nillable="true" type="tns:L_Gear" />
+          <xs:element minOccurs="0" name="L_GearType" nillable="true" type="tns:L_GearType" />
+          <xs:element minOccurs="0" name="L_GearType1" nillable="true" type="tns:L_GearType" />
+          <xs:element minOccurs="0" name="L_HaulType" nillable="true" type="tns:L_HaulType" />
+          <xs:element minOccurs="0" name="L_SampleStatus" nillable="true" type="tns:L_SampleStatus" />
+          <xs:element minOccurs="0" name="L_SelectionDevice" nillable="true" type="tns:L_SelectionDevice" />
+          <xs:element minOccurs="0" name="L_SelectionDeviceSource" nillable="true" type="tns:L_SelectionDeviceSource" />
+          <xs:element minOccurs="0" name="L_SpeciesRegistration" nillable="true" type="tns:L_SpeciesRegistration" />
+          <xs:element minOccurs="0" name="L_StatisticalRectangle" nillable="true" type="tns:L_StatisticalRectangle" />
+          <xs:element minOccurs="0" name="L_ThermoCline" nillable="true" type="tns:L_ThermoCline" />
+          <xs:element minOccurs="0" name="L_TimeZone" nillable="true" type="tns:L_TimeZone" />
+          <xs:element minOccurs="0" name="L_WeightEstimationMethod" nillable="true" type="tns:L_WeightEstimationMethod" />
+          <xs:element minOccurs="0" name="R_SampleUsabilityParam" nillable="true" type="tns:TrackableCollectionOfR_SampleUsabilityParam_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="R_TargetSpecies" nillable="true" type="tns:TrackableCollectionOfR_TargetSpecies_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="SpeciesList" nillable="true" type="tns:TrackableCollectionOfSpeciesList_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="SpeciesListCount" type="xs:int" />
+          <xs:element minOccurs="0" name="TrawlOperation" nillable="true" type="tns:TrackableCollectionOfTrawlOperation_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="Trip" nillable="true" type="tns:Trip" />
+          <xs:element minOccurs="0" name="analysisPersonId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="arrivalWeight" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="bottomType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="catchRegistrationId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="constantFish" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="courseTrack" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="currentDirectionBot" nillable="true" type="xs:short" />
+          <xs:element minOccurs="0" name="currentDirectionSrf" nillable="true" type="xs:short" />
+          <xs:element minOccurs="0" name="currentSpeedBot" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="currentSpeedSrf" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="datahandlerId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="dateGearEnd" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="dateGearStart" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="deadline" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="depthAbove" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="depthAveGear" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="depthAvg" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="dfuArea" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="distance" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="endlog" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="externalJournalNum" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="fishingActivityId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="fishingActivityNationalId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="fishingtime" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="flyerTrack" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="gearId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="gearQuality" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="gearRemark" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="gearType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="haulDirection" nillable="true" type="xs:short" />
+          <xs:element minOccurs="0" name="haulSpeedBot" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="haulSpeedMean" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="haulSpeedWat" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="haulType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="heightNets" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="hydroStnRef" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="labJournalNum" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="landing" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="latPosEndText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="latPosStartText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="lengthBeam" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="lengthNets" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="lengthRopeFlyer" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="lonPosEndText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="lonPosStartText" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="lostNets" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="maskWidth" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="meshSize" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="netOpening" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="night" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="numNets" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="numSamples" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="numberHooks" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="numberTrawls" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="oxygenBot" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="oxygenSrf" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="released" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="remark" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="robLength" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="salinityBot" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="salinitySrf" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="sampleId" type="xs:int" />
+          <xs:element minOccurs="0" name="samplePersonId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="sampleStatus" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="sampleTaken" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="sampleType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="selectionDevice" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="selectionDeviceSourceId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="sgId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="shovelDist" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="speciesRegistrationId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="startlog" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="station" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="stationName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="statisticalRectangle" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="temperatureBot" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="temperatureSrf" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="thermoCline" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="thermoClineDepth" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="tidTamp" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="timeZone" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="totalWeight" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="tripId" type="xs:int" />
+          <xs:element minOccurs="0" name="virtual" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="waveDirection" nillable="true" type="xs:short" />
+          <xs:element minOccurs="0" name="waveHeigth" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="weekdayWeekend" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="weightEstimationMethod" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="widthRopeFlyer" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="windDirection" nillable="true" type="xs:short" />
+          <xs:element minOccurs="0" name="windSpeed" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="wingSpread" nillable="true" type="xs:decimal" />
+          <xs:element minOccurs="0" name="wireLength" nillable="true" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Sample" nillable="true" type="tns:Sample" />
   <xs:complexType name="TrackableCollectionOfEst_Strata_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
@@ -549,6 +884,19 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_DFUDepartment" nillable="true" type="tns:L_DFUDepartment" />
+  <xs:complexType name="TrackableCollectionOfCruise_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Cruise" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Cruise" nillable="true" type="tns:Cruise" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfCruise_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfCruise_PnZ2KOgA" />
   <xs:complexType name="TrackableCollectionOfDFUPerson_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
@@ -591,7 +939,7 @@
   <xs:element name="TrackableCollectionOfSpeciesList_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSpeciesList_PnZ2KOgA" />
   <xs:complexType name="SpeciesList">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q6:OfflineEntity">
+      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q8:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="DFUPerson" nillable="true" type="tns:DFUPerson" />
@@ -732,7 +1080,7 @@
   <xs:element name="TrackableCollectionOfTrip_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfTrip_PnZ2KOgA" />
   <xs:complexType name="Trip">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q7:OfflineEntity">
+      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q9:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="Cruise" nillable="true" type="tns:Cruise" />
@@ -857,7 +1205,7 @@
   <xs:element name="TrackableCollectionOfL_Platform_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfL_Platform_PnZ2KOgA" />
   <xs:complexType name="L_Platform">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q8:OfflineEntity">
+      <xs:extension xmlns:q10="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q10:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="L_Gear" nillable="true" type="tns:TrackableCollectionOfL_Gear_PnZ2KOgA" />
@@ -914,7 +1262,7 @@
   <xs:element name="L_Gear" nillable="true" type="tns:L_Gear" />
   <xs:complexType name="L_GearType">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q9:OfflineEntity">
+      <xs:extension xmlns:q11="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q11:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="L_Gear" nillable="true" type="tns:TrackableCollectionOfL_Gear_PnZ2KOgA" />
@@ -974,284 +1322,6 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_SexCode" nillable="true" type="tns:L_SexCode" />
-  <xs:complexType name="SDFile">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="SDAnnotation" nillable="true" type="tns:TrackableCollectionOfSDAnnotation_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="SDSample" nillable="true" type="tns:SDSample" />
-      <xs:element minOccurs="0" name="displayName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="fileName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="imageHeight" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="imageWidth" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="path" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="scale" nillable="true" type="xs:double" />
-      <xs:element minOccurs="0" name="sdFileGuid" type="ser:guid" />
-      <xs:element minOccurs="0" name="sdFileId" type="xs:int" />
-      <xs:element minOccurs="0" name="sdSampleId" type="xs:int" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="SDFile" nillable="true" type="tns:SDFile" />
-  <xs:complexType name="SDSample">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="DFUPerson" nillable="true" type="tns:DFUPerson" />
-      <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
-      <xs:element minOccurs="0" name="L_EdgeStructure" nillable="true" type="tns:L_EdgeStructure" />
-      <xs:element minOccurs="0" name="L_MaturityIndexMethod" nillable="true" type="tns:L_MaturityIndexMethod" />
-      <xs:element minOccurs="0" name="L_OtolithReadingRemark" nillable="true" type="tns:L_OtolithReadingRemark" />
-      <xs:element minOccurs="0" name="L_SDLightType" nillable="true" type="tns:L_SDLightType" />
-      <xs:element minOccurs="0" name="L_SDOtolithDescription" nillable="true" type="tns:L_SDOtolithDescription" />
-      <xs:element minOccurs="0" name="L_SDPreparationMethod" nillable="true" type="tns:L_SDPreparationMethod" />
-      <xs:element minOccurs="0" name="L_SexCode" nillable="true" type="tns:L_SexCode" />
-      <xs:element minOccurs="0" name="L_Species" nillable="true" type="tns:L_Species" />
-      <xs:element minOccurs="0" name="L_StatisticalRectangle" nillable="true" type="tns:L_StatisticalRectangle" />
-      <xs:element minOccurs="0" name="L_Stock" nillable="true" type="tns:L_Stock" />
-      <xs:element minOccurs="0" name="Maturity" nillable="true" type="tns:Maturity" />
-      <xs:element minOccurs="0" name="SDEvent" nillable="true" type="tns:SDEvent" />
-      <xs:element minOccurs="0" name="SDFile" nillable="true" type="tns:TrackableCollectionOfSDFile_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="animalId" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="catchDate" nillable="true" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="comments" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="createdById" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="createdByUserName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="createdTime" nillable="true" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="cruise" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="edgeStructure" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="fishLengthMM" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="fishWeightG" nillable="true" type="xs:decimal" />
-      <xs:element minOccurs="0" name="importStatus" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="latitude" nillable="true" type="xs:double" />
-      <xs:element minOccurs="0" name="longitude" nillable="true" type="xs:double" />
-      <xs:element minOccurs="0" name="maturityId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="maturityIndexMethod" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="modifiedTime" nillable="true" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="otolithReadingRemarkId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="readOnly" type="xs:boolean" />
-      <xs:element minOccurs="0" name="sdEventId" type="xs:int" />
-      <xs:element minOccurs="0" name="sdLightTypeId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="sdOtolithDescriptionId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="sdPreparationMethodId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="sdSampleGuid" type="ser:guid" />
-      <xs:element minOccurs="0" name="sdSampleId" type="xs:int" />
-      <xs:element minOccurs="0" name="sexCode" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="speciesCode" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="station" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="statisticalRectangle" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="stockId" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="trip" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="SDSample" nillable="true" type="tns:SDSample" />
-  <xs:complexType name="L_DFUArea">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="DFUSubArea" nillable="true" type="tns:TrackableCollectionOfDFUSubArea_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="L_DFUArea1" nillable="true" type="tns:TrackableCollectionOfL_DFUArea_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="L_DFUArea2" nillable="true" type="tns:L_DFUArea" />
-      <xs:element minOccurs="0" name="L_DFUAreaId" type="xs:int" />
-      <xs:element minOccurs="0" name="R_StockSpeciesArea" nillable="true" type="tns:TrackableCollectionOfR_StockSpeciesArea_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="SDEvent" nillable="true" type="tns:TrackableCollectionOfSDEvent_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="areaICES" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="areaNES" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="parentDFUArea" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
-  <xs:complexType name="TrackableCollectionOfDFUSubArea_PnZ2KOgA">
-    <xs:annotation>
-      <xs:appinfo>
-        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="DFUSubArea" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
-        </GenericType>
-      </xs:appinfo>
-    </xs:annotation>
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="DFUSubArea" nillable="true" type="tns:DFUSubArea" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="TrackableCollectionOfDFUSubArea_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfDFUSubArea_PnZ2KOgA" />
-  <xs:complexType name="DFUSubArea">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="DFUArea" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
-      <xs:element minOccurs="0" name="SubAreaType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="dfuSubAreaId" type="xs:int" />
-      <xs:element minOccurs="0" name="eastDefinitionLongitudeDec" type="xs:decimal" />
-      <xs:element minOccurs="0" name="eastDefinitionLongitudeText" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="northDefinitionLatitudeDec" type="xs:decimal" />
-      <xs:element minOccurs="0" name="northDefinitionLatitudeText" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="southDefinitionLatitudeDec" type="xs:decimal" />
-      <xs:element minOccurs="0" name="southDefinitionLatitudeText" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="westDefinitionLongitudeDec" type="xs:decimal" />
-      <xs:element minOccurs="0" name="westDefinitionLongitudeText" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="DFUSubArea" nillable="true" type="tns:DFUSubArea" />
-  <xs:complexType name="Sample">
-    <xs:complexContent mixed="false">
-      <xs:extension xmlns:q10="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q10:OfflineEntity">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-          <xs:element minOccurs="0" name="DFUPerson" nillable="true" type="tns:DFUPerson" />
-          <xs:element minOccurs="0" name="DFUPerson1" nillable="true" type="tns:DFUPerson" />
-          <xs:element minOccurs="0" name="Est_Strata" nillable="true" type="tns:TrackableCollectionOfEst_Strata_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="HVN_geartype" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="L_CatchRegistration" nillable="true" type="tns:L_CatchRegistration" />
-          <xs:element minOccurs="0" name="L_DFUArea" nillable="true" type="tns:L_DFUArea" />
-          <xs:element minOccurs="0" name="L_FishingActivityCategory" nillable="true" type="tns:L_FishingActivityCategory" />
-          <xs:element minOccurs="0" name="L_Gear" nillable="true" type="tns:L_Gear" />
-          <xs:element minOccurs="0" name="L_GearType" nillable="true" type="tns:L_GearType" />
-          <xs:element minOccurs="0" name="L_GearType1" nillable="true" type="tns:L_GearType" />
-          <xs:element minOccurs="0" name="L_HaulType" nillable="true" type="tns:L_HaulType" />
-          <xs:element minOccurs="0" name="L_SampleStatus" nillable="true" type="tns:L_SampleStatus" />
-          <xs:element minOccurs="0" name="L_SelectionDevice" nillable="true" type="tns:L_SelectionDevice" />
-          <xs:element minOccurs="0" name="L_SpeciesRegistration" nillable="true" type="tns:L_SpeciesRegistration" />
-          <xs:element minOccurs="0" name="L_StatisticalRectangle" nillable="true" type="tns:L_StatisticalRectangle" />
-          <xs:element minOccurs="0" name="L_ThermoCline" nillable="true" type="tns:L_ThermoCline" />
-          <xs:element minOccurs="0" name="L_TimeZone" nillable="true" type="tns:L_TimeZone" />
-          <xs:element minOccurs="0" name="L_WeightEstimationMethod" nillable="true" type="tns:L_WeightEstimationMethod" />
-          <xs:element minOccurs="0" name="R_SampleUsabilityParam" nillable="true" type="tns:TrackableCollectionOfR_SampleUsabilityParam_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="R_TargetSpecies" nillable="true" type="tns:TrackableCollectionOfR_TargetSpecies_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="SpeciesList" nillable="true" type="tns:TrackableCollectionOfSpeciesList_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="SpeciesListCount" type="xs:int" />
-          <xs:element minOccurs="0" name="TrawlOperation" nillable="true" type="tns:TrackableCollectionOfTrawlOperation_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="Trip" nillable="true" type="tns:Trip" />
-          <xs:element minOccurs="0" name="analysisPersonId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="arrivalWeight" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="bottomType" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="catchRegistrationId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="constantFish" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="courseTrack" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="currentDirectionBot" nillable="true" type="xs:short" />
-          <xs:element minOccurs="0" name="currentDirectionSrf" nillable="true" type="xs:short" />
-          <xs:element minOccurs="0" name="currentSpeedBot" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="currentSpeedSrf" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="datahandlerId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="dateGearEnd" type="xs:dateTime" />
-          <xs:element minOccurs="0" name="dateGearStart" type="xs:dateTime" />
-          <xs:element minOccurs="0" name="deadline" nillable="true" type="xs:dateTime" />
-          <xs:element minOccurs="0" name="depthAbove" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="depthAveGear" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="depthAvg" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="dfuArea" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="distance" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="endlog" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="externalJournalNum" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="fishingActivityId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="fishingActivityNationalId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="fishingtime" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="flyerTrack" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="gearId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="gearQuality" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="gearRemark" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="gearType" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="haulDirection" nillable="true" type="xs:short" />
-          <xs:element minOccurs="0" name="haulSpeedBot" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="haulSpeedMean" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="haulSpeedWat" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="haulType" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="heightNets" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="hydroStnRef" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="labJournalNum" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="landing" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="latPosEndText" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="latPosStartText" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="lengthBeam" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="lengthNets" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="lengthRopeFlyer" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="lonPosEndText" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="lonPosStartText" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="lostNets" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="maskWidth" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="meshSize" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="netOpening" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="night" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="numNets" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="numSamples" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="numberHooks" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="numberTrawls" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="oxygenBot" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="oxygenSrf" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="released" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="remark" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="robLength" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="salinityBot" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="salinitySrf" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="sampleId" type="xs:int" />
-          <xs:element minOccurs="0" name="samplePersonId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="sampleStatus" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="sampleTaken" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="sampleType" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="selectionDevice" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="sgId" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="shovelDist" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="speciesRegistrationId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="startlog" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="station" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="stationName" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="statisticalRectangle" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="temperatureBot" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="temperatureSrf" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="thermoCline" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="thermoClineDepth" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="tidTamp" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="timeZone" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="totalWeight" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="tripId" type="xs:int" />
-          <xs:element minOccurs="0" name="virtual" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="waveDirection" nillable="true" type="xs:short" />
-          <xs:element minOccurs="0" name="waveHeigth" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="weekdayWeekend" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="weightEstimationMethod" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="widthRopeFlyer" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="windDirection" nillable="true" type="xs:short" />
-          <xs:element minOccurs="0" name="windSpeed" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="wingSpread" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="wireLength" nillable="true" type="xs:int" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="Sample" nillable="true" type="tns:Sample" />
-  <xs:complexType name="L_CatchRegistration">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="catchRegistration" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="catchRegistrationId" type="xs:int" />
-      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="L_CatchRegistration" nillable="true" type="tns:L_CatchRegistration" />
-  <xs:complexType name="TrackableCollectionOfSample_PnZ2KOgA">
-    <xs:annotation>
-      <xs:appinfo>
-        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="Sample" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
-        </GenericType>
-      </xs:appinfo>
-    </xs:annotation>
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Sample" nillable="true" type="tns:Sample" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="TrackableCollectionOfSample_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
   <xs:complexType name="R_GearTypeSelectionDevice">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -1291,6 +1361,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="TrackableCollectionOfR_GearTypeSelectionDevice_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfR_GearTypeSelectionDevice_PnZ2KOgA" />
+  <xs:complexType name="TrackableCollectionOfSample_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Sample" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Sample" nillable="true" type="tns:Sample" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfSample_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
   <xs:complexType name="R_GearInfo">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -1357,24 +1440,22 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_SamplingMethod" nillable="true" type="tns:L_SamplingMethod" />
-  <xs:complexType name="L_FishingActivityCategory">
+  <xs:complexType name="L_CatchRegistration">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="FishingActivityCategoryType" type="xs:int" />
-      <xs:element minOccurs="0" name="FishingActivityLevel" type="xs:int" />
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
-      <xs:element minOccurs="0" name="ParentFishingActivityCategory" type="xs:int" />
       <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="catchRegistration" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="catchRegistrationId" type="xs:int" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
     </xs:sequence>
     <xs:attribute ref="ser:Id" />
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
-  <xs:element name="L_FishingActivityCategory" nillable="true" type="tns:L_FishingActivityCategory" />
+  <xs:element name="L_CatchRegistration" nillable="true" type="tns:L_CatchRegistration" />
   <xs:complexType name="Person">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q11="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q11:OfflineEntity">
+      <xs:extension xmlns:q12="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q12:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="L_Platform" nillable="true" type="tns:TrackableCollectionOfL_Platform_PnZ2KOgA" />
@@ -1409,6 +1490,21 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_SamplingType" nillable="true" type="tns:L_SamplingType" />
+  <xs:complexType name="L_FishingActivityCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FishingActivityCategoryType" type="xs:int" />
+      <xs:element minOccurs="0" name="FishingActivityLevel" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="ParentFishingActivityCategory" type="xs:int" />
+      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_FishingActivityCategory" nillable="true" type="tns:L_FishingActivityCategory" />
   <xs:complexType name="L_PlatformVersion">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -1605,10 +1701,13 @@
   <xs:element name="R_StockSpeciesArea" nillable="true" type="tns:R_StockSpeciesArea" />
   <xs:complexType name="L_Species">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q12="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q12:OfflineEntity">
+      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q13:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="Est_MethodStep" nillable="true" type="tns:TrackableCollectionOfEst_MethodStep_PnZ2KOgA" />
+          <xs:element minOccurs="0" name="L_PreySpeciesGroup" nillable="true" type="tns:L_SpeciesGroup" />
+          <xs:element minOccurs="0" name="L_SpeciesGroup" nillable="true" type="tns:L_SpeciesGroup" />
+          <xs:element minOccurs="0" name="L_StandardLengthMeasureType" nillable="true" type="tns:L_LengthMeasureType" />
           <xs:element minOccurs="0" name="L_TreatmentFactorGroup" nillable="true" type="tns:L_TreatmentFactorGroup" />
           <xs:element minOccurs="0" name="L_speciesId" type="xs:int" />
           <xs:element minOccurs="0" name="R_SDReader" nillable="true" type="tns:TrackableCollectionOfR_SDReader_PnZ2KOgA" />
@@ -1622,14 +1721,15 @@
           <xs:element minOccurs="0" name="aphiaID" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="dfuFisk_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="dkName" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="icesCode" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="latin" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="lengthMax" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="lengthMin" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="nodc" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="preySpeciesGroupId" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="speciesCode" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="speciesFAO" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="speciesNES" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="speciesGroupId" nillable="true" type="xs:int" />
+          <xs:element minOccurs="0" name="standardLengthMeasureTypeId" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="treatmentFactorGroup" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="tsn" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="ukName" nillable="true" type="xs:string" />
@@ -1640,6 +1740,30 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="L_Species" nillable="true" type="tns:L_Species" />
+  <xs:complexType name="L_SpeciesGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_speciesGroupId" type="xs:int" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="speciesGroup" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_SpeciesGroup" nillable="true" type="tns:L_SpeciesGroup" />
+  <xs:complexType name="L_LengthMeasureType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_lengthMeasureTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="RDBES" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="lengthMeasureType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_LengthMeasureType" nillable="true" type="tns:L_LengthMeasureType" />
   <xs:complexType name="L_TreatmentFactorGroup">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -1738,7 +1862,7 @@
   <xs:element name="TrackableCollectionOfSubSample_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSubSample_PnZ2KOgA" />
   <xs:complexType name="SubSample">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q13:OfflineEntity">
+      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q14:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="Animal" nillable="true" type="tns:TrackableCollectionOfAnimal_PnZ2KOgA" />
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -1772,7 +1896,7 @@
   <xs:element name="R_SampleUsabilityParam" nillable="true" type="tns:R_SampleUsabilityParam" />
   <xs:complexType name="R_TargetSpecies">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q14:OfflineEntity">
+      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q15:OfflineEntity">
         <xs:sequence>
           <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
           <xs:element minOccurs="0" name="L_Species" nillable="true" type="tns:L_Species" />
@@ -1943,96 +2067,12 @@
       <xs:element minOccurs="0" name="maturityId" type="xs:int" />
       <xs:element minOccurs="0" name="maturityIndex" type="xs:int" />
       <xs:element minOccurs="0" name="maturityIndexMethod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="maturitySMSF" nillable="true" type="xs:string" />
     </xs:sequence>
     <xs:attribute ref="ser:Id" />
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="Maturity" nillable="true" type="tns:Maturity" />
-  <xs:complexType name="TrackableCollectionOfAnimalInfo_PnZ2KOgA">
-    <xs:annotation>
-      <xs:appinfo>
-        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="AnimalInfo" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
-        </GenericType>
-      </xs:appinfo>
-    </xs:annotation>
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="AnimalInfo" nillable="true" type="tns:AnimalInfo" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="TrackableCollectionOfAnimalInfo_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
-  <xs:complexType name="AnimalInfo">
-    <xs:complexContent mixed="false">
-      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/Babelfisk.Entities" base="q15:OfflineEntity">
-        <xs:sequence>
-          <xs:element minOccurs="0" name="Animal" nillable="true" type="tns:Animal" />
-          <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-          <xs:element minOccurs="0" name="Fat" nillable="true" type="tns:Fat" />
-          <xs:element minOccurs="0" name="I1" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="L_Parasite" nillable="true" type="tns:L_Parasite" />
-          <xs:element minOccurs="0" name="Maturity" nillable="true" type="tns:Maturity" />
-          <xs:element minOccurs="0" name="R_AnimalInfoReference" nillable="true" type="tns:TrackableCollectionOfR_AnimalInfoReference_PnZ2KOgA" />
-          <xs:element minOccurs="0" name="animalId" type="xs:int" />
-          <xs:element minOccurs="0" name="animalInfoId" type="xs:int" />
-          <xs:element minOccurs="0" name="fatId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="heigth" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="lengthCircum" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="lengthNoseAnus" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="maturityId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="netPlaceHorisontal" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="netPlaceVertical" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="numVertebra" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="parasiteId" nillable="true" type="xs:int" />
-          <xs:element minOccurs="0" name="pictureReference" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="remark" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="weightGonads" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="weightGutted" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="weightLiver" nillable="true" type="xs:decimal" />
-          <xs:element minOccurs="0" name="width" nillable="true" type="xs:int" />
-        </xs:sequence>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>
-  <xs:element name="AnimalInfo" nillable="true" type="tns:AnimalInfo" />
-  <xs:complexType name="Fat">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="AnimalInfo" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="L_FatIndexMethod" nillable="true" type="tns:L_FatIndexMethod" />
-      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="fatId" type="xs:int" />
-      <xs:element minOccurs="0" name="fatIndex" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="fatIndexMethod" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="Fat" nillable="true" type="tns:Fat" />
-  <xs:complexType name="L_FatIndexMethod">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="Fat" nillable="true" type="tns:TrackableCollectionOfFat_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="L_fatIndexMethodId" type="xs:int" />
-      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="fatIndexMethod" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="L_FatIndexMethod" nillable="true" type="tns:L_FatIndexMethod" />
-  <xs:complexType name="TrackableCollectionOfFat_PnZ2KOgA">
-    <xs:annotation>
-      <xs:appinfo>
-        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="Fat" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
-        </GenericType>
-      </xs:appinfo>
-    </xs:annotation>
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Fat" nillable="true" type="tns:Fat" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="TrackableCollectionOfFat_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfFat_PnZ2KOgA" />
   <xs:complexType name="L_TimeZone">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -2347,6 +2387,35 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_HaulType" nillable="true" type="tns:L_HaulType" />
+  <xs:complexType name="L_StomachStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AnimalInfo" nillable="true" type="tns:TrackableCollectionOfAnimalInfo_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_StomachStatusId" type="xs:int" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="showInAnimal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="showInStomach" type="xs:boolean" />
+      <xs:element minOccurs="0" name="stomachStatus" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_StomachStatus" nillable="true" type="tns:L_StomachStatus" />
+  <xs:complexType name="L_WeightEstimationMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_weightEstimationMethodId" type="xs:int" />
+      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="SpeciesList" nillable="true" type="tns:TrackableCollectionOfSpeciesList_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="weightEstimationMethod" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_WeightEstimationMethod" nillable="true" type="tns:L_WeightEstimationMethod" />
   <xs:complexType name="L_SDLightType">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -2420,32 +2489,43 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_GeneticStock" nillable="true" type="tns:L_GeneticStock" />
-  <xs:complexType name="L_WeightEstimationMethod">
+  <xs:complexType name="Stomach">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Animal" nillable="true" type="tns:Animal" />
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_PreyDigestionStage" nillable="true" type="tns:L_DigestionStage" />
+      <xs:element minOccurs="0" name="L_PreyLengthMeasureType" nillable="true" type="tns:L_LengthMeasureType" />
+      <xs:element minOccurs="0" name="L_PreyLengthMeasureUnit" nillable="true" type="tns:L_LengthMeasureUnit" />
+      <xs:element minOccurs="0" name="L_PreySpecies" nillable="true" type="tns:L_Species" />
+      <xs:element minOccurs="0" name="animalId" type="xs:int" />
+      <xs:element minOccurs="0" name="preyDigestionStageId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="preyLength" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="preyLengthMeasureTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="preyLengthMeasureUnit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="preyNum" type="xs:int" />
+      <xs:element minOccurs="0" name="preyNumber" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="preySpeciesCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="preyWeight" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="stomachId" type="xs:int" />
+      <xs:element minOccurs="0" name="stomachRemark" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="Stomach" nillable="true" type="tns:Stomach" />
+  <xs:complexType name="L_DigestionStage">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="L_weightEstimationMethodId" type="xs:int" />
-      <xs:element minOccurs="0" name="Sample" nillable="true" type="tns:TrackableCollectionOfSample_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="SpeciesList" nillable="true" type="tns:TrackableCollectionOfSpeciesList_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="L_digestionStageId" type="xs:int" />
       <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="digestionStage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="digestionStageICES" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
-      <xs:element minOccurs="0" name="weightEstimationMethod" nillable="true" type="xs:string" />
     </xs:sequence>
     <xs:attribute ref="ser:Id" />
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
-  <xs:element name="L_WeightEstimationMethod" nillable="true" type="tns:L_WeightEstimationMethod" />
-  <xs:complexType name="L_SDAnalysisParameter">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
-      <xs:element minOccurs="0" name="L_sdAnalysisParameterId" type="xs:int" />
-      <xs:element minOccurs="0" name="SDAnnotation" nillable="true" type="tns:TrackableCollectionOfSDAnnotation_PnZ2KOgA" />
-      <xs:element minOccurs="0" name="analysisParameter" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
-    </xs:sequence>
-    <xs:attribute ref="ser:Id" />
-    <xs:attribute ref="ser:Ref" />
-  </xs:complexType>
-  <xs:element name="L_SDAnalysisParameter" nillable="true" type="tns:L_SDAnalysisParameter" />
+  <xs:element name="L_DigestionStage" nillable="true" type="tns:L_DigestionStage" />
   <xs:complexType name="L_ThermoCline">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
@@ -2459,6 +2539,30 @@
     <xs:attribute ref="ser:Ref" />
   </xs:complexType>
   <xs:element name="L_ThermoCline" nillable="true" type="tns:L_ThermoCline" />
+  <xs:complexType name="L_SDAnalysisParameter">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_sdAnalysisParameterId" type="xs:int" />
+      <xs:element minOccurs="0" name="SDAnnotation" nillable="true" type="tns:TrackableCollectionOfSDAnnotation_PnZ2KOgA" />
+      <xs:element minOccurs="0" name="analysisParameter" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_SDAnalysisParameter" nillable="true" type="tns:L_SDAnalysisParameter" />
+  <xs:complexType name="L_SelectionDeviceSource">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
+      <xs:element minOccurs="0" name="L_selectionDeviceSourceId" type="xs:int" />
+      <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="num" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="selectionDeviceSource" nillable="true" type="xs:string" />
+    </xs:sequence>
+    <xs:attribute ref="ser:Id" />
+    <xs:attribute ref="ser:Ref" />
+  </xs:complexType>
+  <xs:element name="L_SelectionDeviceSource" nillable="true" type="tns:L_SelectionDeviceSource" />
   <xs:complexType name="TrackableCollectionOfR_TargetSpecies_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
@@ -2511,6 +2615,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="TrackableCollectionOfR_TripPlatformVersion_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfR_TripPlatformVersion_PnZ2KOgA" />
+  <xs:complexType name="TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="NumberOfStationsPerTrip" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NumberOfStationsPerTrip" nillable="true" type="tns:NumberOfStationsPerTrip" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA" />
   <xs:complexType name="TrackableCollectionOfTrawlOperation_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
@@ -2550,19 +2667,6 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="TrackableCollectionOfSDFile_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSDFile_PnZ2KOgA" />
-  <xs:complexType name="TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA">
-    <xs:annotation>
-      <xs:appinfo>
-        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
-          <GenericParameter Name="NumberOfStationsPerTrip" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
-        </GenericType>
-      </xs:appinfo>
-    </xs:annotation>
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="NumberOfStationsPerTrip" nillable="true" type="tns:NumberOfStationsPerTrip" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfNumberOfStationsPerTrip_PnZ2KOgA" />
   <xs:complexType name="TrackableCollectionOfSDLine_PnZ2KOgA">
     <xs:annotation>
       <xs:appinfo>
@@ -2589,6 +2693,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="TrackableCollectionOfSDPoint_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfSDPoint_PnZ2KOgA" />
+  <xs:complexType name="TrackableCollectionOfStomach_PnZ2KOgA">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="TrackableCollectionOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="Stomach" Namespace="http://schemas.datacontract.org/2004/07/Babelfisk.Entities.Sprattus" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Stomach" nillable="true" type="tns:Stomach" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackableCollectionOfStomach_PnZ2KOgA" nillable="true" type="tns:TrackableCollectionOfStomach_PnZ2KOgA" />
   <xs:complexType name="ArrayOfAnimalFile">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="AnimalFile" nillable="true" type="tns:AnimalFile" />
@@ -2715,6 +2832,12 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ArrayOfMapPoint" nillable="true" type="tns:ArrayOfMapPoint" />
+  <xs:complexType name="ArrayOfStomach">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Stomach" nillable="true" type="tns:Stomach" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfStomach" nillable="true" type="tns:ArrayOfStomach" />
   <xs:complexType name="ReportingTreeNode">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChangeTracker" nillable="true" type="tns:ObjectChangeTracker" />
