@@ -105,32 +105,19 @@ GO
 
 CREATE TABLE [dbo].[Stomach](
     [stomachId] [int] IDENTITY(1,1) NOT NULL,
-
     [animalId] [int] NOT NULL,
-
     [preyNum] [int] NOT NULL,
-
     [preySpeciesCode] [nvarchar](3) NOT NULL,
-
     [preyDigestionStageId] [int] NULL,
-
     [preyNumber] [int] NULL,
-
     [preyWeight] [numeric](10,5) NULL,
-
     [preyLength] [int] NULL,
-
     [preyLengthMeasureUnit] [nvarchar](2) NULL,
-
     [preyLengthMeasureTypeId] [int] NULL,
-
     [stomachRemark] [nvarchar](250) NULL,
 
-    CONSTRAINT [PK_Stomach]
-        PRIMARY KEY CLUSTERED ([stomachId] ASC),
-
-    CONSTRAINT [UQ_Stomach_Animal_PreyNum]
-        UNIQUE ([animalId], [preyNum])
+    CONSTRAINT [PK_Stomach] PRIMARY KEY CLUSTERED ([stomachId] ASC),
+    CONSTRAINT [UQ_Stomach_Animal_PreyNum] UNIQUE ([animalId], [preyNum])
 )
 GO
 
@@ -370,6 +357,28 @@ ADD
 GO
 
 
+
+CREATE TABLE [dbo].[Stomach]
+(
+    [stomachId]                     int             NOT NULL,
+    [animalId]                      int             NOT NULL,
+    [stomachStatusFirstEvaluation]  nvarchar(20)    NULL,
+    [stomachStatusSecondEvaluation] nvarchar(20)    NULL,
+    [stomachHandlerId]              int             NULL,
+    [stomachHandler]                nvarchar(80)    NULL,
+    [preyNum]                       int             NOT NULL,
+    [preySpeciesCode]               nvarchar(3)     NOT NULL,
+    [preyDigestionStage]            nvarchar(100)   NULL,
+    [preyNumber]                    int             NULL,
+    [preyWeight]                    numeric(10, 5)  NULL,
+    [preyLength]                    int             NULL,
+    [preyLengthMeasureUnit]         nvarchar(2)     NULL,
+    [preyLengthMeasureType]         nvarchar(5)     NULL,
+    [stomachRemark]                 nvarchar(250)   NULL,
+
+    CONSTRAINT [PK_Stomach] PRIMARY KEY CLUSTERED ([stomachId]),
+    CONSTRAINT [UQ_Stomach_Animal_PreyNum] UNIQUE NONCLUSTERED ([animalId], [preyNum])
+);
 
 
 

@@ -101,6 +101,9 @@
     <Compile Include="Input\FilterableKeyValuePair.cs" />
     <Compile Include="Input\RunFileSynchronizerViewModel.cs" />
     <Compile Include="Input\SpeciesListViewModels\SpeciesListHVNItem.cs" />
+    <Compile Include="Input\SpeciesListViewModels\ImportLengthDistributionsViewModel.cs" />
+    <Compile Include="Input\SpeciesListViewModels\ImportLengthDistributionsViewModel.Save.cs" />
+    <Compile Include="Input\SpeciesListViewModels\LengthDistributionCsv.cs" />
     <Compile Include="Input\SpeciesListViewModels\SpeciesListItem.cs" />
     <Compile Include="Input\SpeciesListViewModels\SpeciesListREKItem.cs" />
     <Compile Include="Input\SpeciesListViewModels\SpeciesListSEAItem.cs" />

@@ -1,0 +1,664 @@
+<UserControl x:Class="Babelfisk.WPF.Views.Input.ImportLengthDistributionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="500"
+             xmlns:aCtrls="clr-namespace:Anchor.Core.Controls;assembly=Anchor.Core.Controls"
+             xmlns:dGrid="clr-namespace:Babelfisk.WPF.Infrastructure.DataGrid"
+             Loaded="OpenFilePickerOnLoad" >
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Resources/Styles/GeneralStyles.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Resources/Styles/InputStyles.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Resources/Styles/DataGridStyles.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Resources/Styles/GreenRedCheckBoxStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="ProgressVisibilityConverter" />
+
+            <Style x:Key="StandardCellStyle" TargetType="DataGridCell">
+                <Setter Property="BorderBrush" Value="LightGray" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridCell">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                    Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                                <ContentPresenter SnapsToDevicePixels="True" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="GridCellTextStyle" TargetType="TextBlock">
+                <Setter Property="Margin" Value="6,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+            </Style>
+            <DataTemplate x:Key="GridColumnHeaderDefault">
+                <Border Height="27" Background="WhiteSmoke" BorderBrush="LightGray" BorderThickness="0,0,1,1"
+                        Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=DataGridColumnHeader}}"
+                        SnapsToDevicePixels="True">
+                    <TextBlock Text="{Binding LowerHeader}" Margin="4,0" VerticalAlignment="Center"
+                               HorizontalAlignment="{Binding LowerHeaderHorizontalAlignment}"
+                               Foreground="#494949" FontWeight="DemiBold" />
+                </Border>
+            </DataTemplate>
+            <Style x:Key="DistributionGridStyle" TargetType="DataGrid" BasedOn="{StaticResource defaultDataGridLightStyle}">
+                <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+                <Setter Property="AutoGenerateColumns" Value="False" />
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="CanUserAddRows" Value="False" />
+                <Setter Property="CanUserDeleteRows" Value="False" />
+                <Setter Property="CanUserResizeRows" Value="False" />
+                <Setter Property="HeadersVisibility" Value="Column" />
+                <Setter Property="MaxHeight" Value="180" />
+                <Setter Property="CellStyle" Value="{StaticResource StandardCellStyle}" />
+                <Setter Property="ColumnHeaderStyle" Value="{StaticResource defaultColumnLightHeaderStyle}" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="BorderBrush" Value="LightGray" />
+                <Setter Property="HorizontalGridLinesBrush" Value="Transparent" />
+                <Setter Property="VerticalGridLinesBrush" Value="LightGray" />
+                <Setter Property="RowHeight" Value="30" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+
+            <Style x:Key="panelButton" TargetType="{x:Type Button}">
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="BorderBrush" Value="#6A6969" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="bdr" SnapsToDevicePixels="True" Background="#99454942" KeyboardNavigation.IsTabStop="False" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" >
+                                <Grid Margin="{TemplateBinding Padding}" x:Name="btnGrid" KeyboardNavigation.IsTabStop="False" >
+                                    <ContentControl x:Name="content" KeyboardNavigation.IsTabStop="False" Content="{TemplateBinding Content}" Foreground="White" >
+                                    </ContentControl>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Button.IsEnabled" Value="False">
+                                    <Setter TargetName="bdr" Property="Opacity" Value="0.4" />
+                                </Trigger>
+                                <Trigger Property="Button.IsMouseOver" Value="True">
+                                    <Setter TargetName="bdr" Property="Opacity" Value="0.8" />
+                                </Trigger>
+                                <Trigger Property="Button.IsPressed" Value="True">
+                                    <Setter TargetName="bdr" Property="Opacity" Value="0.5" ></Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="White">
+        <Grid.Style>
+            <Style TargetType="Grid">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                        <Setter Property="IsEnabled" Value="False" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="{StaticResource InputHeaderBackgroundRev}" BorderBrush="Gray" SnapsToDevicePixels="True" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Margin="10,5" TextBlock.Foreground="White" 
+                        TextBlock.FontSize="14" TextBlock.FontWeight="SemiBold">
+                <Border >
+                    <DockPanel Margin="8,3">
+                        <TextBlock Text="{Binding Cruise.year, StringFormat=År:  {0}}" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+                <Image Source="pack://application:,,,/Resources/Images/Common/ArrowRight.ico" Height="16" Margin="10,2,10,0" Opacity="0.7" VerticalAlignment="Center" />
+                <Border >
+                    <DockPanel Margin="8,3">
+                        <TextBlock Text="{Binding Cruise.cruise1, StringFormat=Togt:  {0}}" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+                <Image Source="pack://application:,,,/Resources/Images/Common/ArrowRight.ico" Height="16" Margin="10,2,10,0" Opacity="0.7" VerticalAlignment="Center" />
+                <Border >
+                    <DockPanel Margin="8,3">
+                        <TextBlock Text="{Binding Trip.trip1, StringFormat=Tur:  {0}}" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+
+                <Image Source="pack://application:,,,/Resources/Images/Common/ArrowRight.ico" Height="16" Margin="10,2,10,0" Opacity="0.7" VerticalAlignment="Center" />
+                <Border >
+                    <DockPanel Margin="8,3">
+                        <TextBlock Text="{Binding Sample.station, StringFormat=Station:  {0}}" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+               
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="{StaticResource InputHeaderBackgroundRev}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="8,6,8,6">
+                    <Button Command="{Binding AddFilesCommand}" DockPanel.Dock="Right" Style="{StaticResource panelButton}" Padding="8,3" >
+                        <DockPanel>
+                            <Image Width="14" DockPanel.Dock="Left" Source="pack://application:,,,/Resources/Images/Common/Excel2.png" VerticalAlignment="Center" Margin="0,0,0,0" HorizontalAlignment="Center">
+                            </Image>
+                            <TextBlock Text="Tilføj CSV-fil(er)..." Foreground="White" Margin="8,0,0,0" FontSize="11" />
+                        </DockPanel>
+                    </Button>
+                    <TextBlock Text="Filer til import" Margin="5,0,0,0" FontSize="13" FontWeight="Medium" VerticalAlignment="Center" Foreground="White" />
+                  
+
+                </DockPanel>
+
+                <ListBox Grid.Row="2" ItemsSource="{Binding Files}"
+                         SelectionChanged="ClearFileSelection"
+                         BorderBrush="LightGray" MinHeight="40" MaxHeight="90" Margin="8,0,8,8"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="BorderBrush" Value="LightGray" />
+                            <Setter Property="BorderThickness" Value="0,0,0,1" />
+                            <Setter Property="Padding" Value="3,2" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Margin="0,1,8,1" Padding="2" ToolTip="Fjern fil"
+                                            AutomationProperties.Name="Fjern fil" Style="{StaticResource imageButtonStyle2}"
+                                            Command="{Binding DataContext.RemoveFileCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                            CommandParameter="{Binding}"> 
+                                        <Image Width="10" Height="10" Source="pack://application:,,,/Resources/Images/Common/Remove.ico" />
+                                    </Button>
+
+                                    <TextBlock Text="{Binding}" ToolTip="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                            </Border>
+                          
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+
+
+        <aCtrls:AncDataGrid Grid.Row="3" ItemsSource="{Binding Preview}"
+                            SelectionUnit="FullRow" SelectedCellsChanged="ClearPreviewSelection"
+                            Style="{StaticResource defaultDataGridLightStyle}"
+                            ColumnHeaderStyle="{StaticResource defaultColumnLightHeaderStyle}"
+                            CellStyle="{StaticResource StandardCellStyle}"
+                            AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                            CanUserResizeRows="False" HeadersVisibility="Column" IsReadOnly="True"
+                            FooterVisibility="Collapsed" CellFooterVisibility="Collapsed"
+                            Background="White" BorderBrush="LightGray" BorderThickness="0,1"
+                            HorizontalGridLinesBrush="Transparent" VerticalGridLinesBrush="LightGray"
+                            VirtualizingStackPanel.VirtualizationMode="Recycling"
+                            VirtualizingPanel.ScrollUnit="Pixel">
+            <aCtrls:AncDataGrid.Resources>
+                <DataTemplate x:Key="LengthDistributionDetailsTemplate">
+                    <Border Background="White" BorderBrush="LightGray" BorderThickness="0,1"
+                            Padding="12,8">
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,12,0">
+                                <TextBlock Text="Længdefordeling fra CSV" FontWeight="DemiBold" Margin="0,0,0,5" />
+                                <DataGrid ItemsSource="{Binding LengthDistribution}" Style="{StaticResource DistributionGridStyle}"
+                                          BorderThickness="1,1,0,0" Loaded="BindWeightColumnVisibility">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Binding="{Binding Length, Mode=OneWay}" Width="110"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Længde (mm)" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Binding="{Binding Count, Mode=OneWay}" Width="90"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Antal fisk" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Binding="{Binding TotalWeight, Mode=OneWay}" Width="110"
+                                                            SortMemberPath="TotalWeight" Visibility="Collapsed"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Samlet vægt (g)" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                            <StackPanel>
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Ages.Length}" Value="0">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <TextBlock Text="Aldersfordeling pr. længde" FontWeight="DemiBold" Margin="0,0,0,5" />
+                                <DataGrid ItemsSource="{Binding Ages}" Style="{StaticResource DistributionGridStyle}" BorderThickness="1,1,0,0">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Binding="{Binding Length, Mode=OneWay}" Width="110"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Længde (mm)" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Binding="{Binding Age, Mode=OneWay}" Width="85"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Alder (år)" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                        <DataGridTextColumn Binding="{Binding Count, Mode=OneWay}" Width="90"
+                                                            HeaderTemplate="{StaticResource GridColumnHeaderDefault}"
+                                                            ElementStyle="{StaticResource GridCellTextStyle}">
+                                            <DataGridTextColumn.Header>
+                                                <dGrid:DoubleColumnHeader LowerHeader="Antal fisk" />
+                                            </DataGridTextColumn.Header>
+                                        </DataGridTextColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </WrapPanel>
+                    </Border>
+                </DataTemplate>
+            </aCtrls:AncDataGrid.Resources>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="DataGridRow">
+                                <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                    <StackPanel>
+                                        <DataGridCellsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" MinHeight="30" />
+                                        <ContentPresenter x:Name="DistributionDetails" Visibility="Collapsed"
+                                                          Content="{Binding}"
+                                                          ContentTemplate="{StaticResource LengthDistributionDetailsTemplate}" />
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+                                        <Setter TargetName="DistributionDetails" Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ReplacesDistribution}" Value="True">
+                            <Setter Property="Background" Value="#73C6EDFF" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding RequiresTargetSelection}" Value="True">
+                            <Setter Property="Background" Value="#73C6EDFF" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding HasImportErrors}" Value="True">
+                            <Setter Property="Background" Value="#55FFABAB" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <aCtrls:AncDataGridTemplateColumn Width="30" CanUserSort="False"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding ToggleDistributionCommand}" FontSize="26"
+                                          AutomationProperties.Name="Vis eller skjul længdefordelingen"
+                                          ToolTip="Vis eller skjul længdefordelingen" Margin="1">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Content" Value="▸" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="Outline" BorderBrush="Transparent" BorderThickness="1"
+                                                            Background="Transparent" CornerRadius="1" SnapsToDevicePixels="True">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-7,0,-4" />
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="Outline" Property="BorderBrush" Value="Transparent" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Outline" Property="BorderBrush" Value="LightGray" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+                                                <Setter Property="Content" Value="▾" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn Width="30" CanUserSort="False"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="" LowerHeaderToolTip="Vælg rækker til import" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      AutomationProperties.Name="Vælg række til import"
+                                      IsChecked="{Binding IsSelectedForImport, Mode=OneWay}"
+                                      Command="{Binding ToggleImportSelectionCommand}">
+                                <CheckBox.Style>
+                                    <Style TargetType="CheckBox" BasedOn="{StaticResource sCheckBoxDataGrid}">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Opacity" Value="0.2" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn Width="36" SortMemberPath="RowNumber"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="#" LowerHeaderToolTip="Artslisterækkens nummer i forhåndsvisningen" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding RowNumber}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn Width="30" CanUserSort="False"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="!" LowerHeaderToolTip="Fejl og advarsler"
+                                                  LowerHeaderHorizontalAlignment="Center" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button HorizontalAlignment="Center" VerticalAlignment="Center" Click="ShowRowWarning" ToolTip="Gå til rækkens besked"
+                                        AutomationProperties.Name="Gå til rækkens beskeder"
+                                        Background="Transparent" BorderBrush="LightGray" Padding="5" Margin="0">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding WarningMessage}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                                <Image Width="14" Height="14">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Source" Value="pack://application:,,,/Resources/Images/DataGrid/Warning.ico" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasImportErrors}" Value="True">
+                                                    <Setter Property="Source" Value="pack://application:,,,/Resources/Images/DataGrid/Error.ico" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                            </Button>
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="Species" Width="55"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Art" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Species, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="LandingCategory" Width="108"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Landingskategori" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding LandingCategory, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="SizeSortingEU" Width="65"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Sortering" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding SizeSortingEU, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="SizeSortingDFU" Width="65"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Opdeling" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding SizeSortingDFU, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="Treatment" Width="80"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Behandling" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Treatment, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="Sex" Width="44"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Køn" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Sex, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="Roe" Width="52"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Rogn" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Roe, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="MeasureTypes" Width="95"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Måletype" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding MeasureTypes, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="LengthCount" Width="64"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Længder" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding LengthCount, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="ExistingFishCount" Width="60"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Fisk før" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ExistingFishCount, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="FishCount" Width="65"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Fisk efter" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding FishCount, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn Width="190" HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Artslisterække" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <TextBlock x:Name="SingleMatch" Text="{Binding SelectedTarget.Label, Mode=OneWay}"
+                                           Style="{StaticResource GridCellTextStyle}" Visibility="Collapsed" />
+                                <ComboBox x:Name="MatchSelector" ItemsSource="{Binding Targets}" DisplayMemberPath="Label" Margin="2"
+                                      ToolTip="{Binding SelectedTarget.Label}"
+                                      SelectedItem="{Binding SelectedTarget, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Targets.Length}" Value="0">
+                                    <Setter TargetName="MatchSelector" Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Targets.Length}" Value="1">
+                                    <Setter TargetName="MatchSelector" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="SingleMatch" Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+                <aCtrls:AncDataGridTemplateColumn SortMemberPath="Action" Width="*"
+                                                  HeaderTemplate="{StaticResource GridColumnHeaderDefault}">
+                    <aCtrls:AncDataGridTemplateColumn.Header>
+                        <dGrid:DoubleColumnHeader LowerHeader="Handling" LowerHeaderHorizontalAlignment="Left" />
+                    </aCtrls:AncDataGridTemplateColumn.Header>
+                    <aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Action, Mode=OneWay, TargetNullValue=—}" Style="{StaticResource GridCellTextStyle}" />
+                        </DataTemplate>
+                    </aCtrls:AncDataGridTemplateColumn.CellTemplate>
+                </aCtrls:AncDataGridTemplateColumn>
+            </DataGrid.Columns>
+        </aCtrls:AncDataGrid>
+
+        <Border Grid.Row="4"  Background="{StaticResource InputHeaderBackgroundRev}" BorderBrush="LightGray" SnapsToDevicePixels="True" BorderThickness="0,0,0,0">
+            <Border.Style>
+                <Style TargetType="Border">
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ElementName=MessageList, Path=HasItems}" Value="False">
+                            <Setter Property="Visibility" Value="Visible"  />
+                        </DataTrigger>
+                    </Style.Triggers>
+
+                </Style>
+            </Border.Style>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Margin="13,3,13,5" FontSize="13" FontWeight="Medium" Foreground="{StaticResource InputHeaderForeground}" Text="Importinformation" />
+
+                <ListBox x:Name="MessageList" ItemsSource="{Binding Messages}" MinHeight="30" MaxHeight="130" Margin="8,0,8,8" BorderBrush="LightGray"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="5" Background="{StaticResource InputHeaderBackgroundRev}"
+                BorderBrush="Gray" BorderThickness="0,1,0,0">
+            <StackPanel>
+                <DockPanel Margin="8,6">
+                    <Button DockPanel.Dock="Right" Content="Luk" Command="{Binding CloseWindowCommand}" IsCancel="True"
+                            Style="{StaticResource btnStandard}" Padding="25,3" FontSize="14" Margin="0" />
+                    
+                    <Button DockPanel.Dock="Right" Content="Importér valgte" Command="{Binding ImportCommand}"
+                            Style="{StaticResource btnStandard}" Padding="25,3" FontSize="14" Margin="0,0,8,0" />
+
+                    <StackPanel DockPanel.Dock="Left" Orientation="Vertical" Margin="2,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="10" Height="10" Fill="#F4FFABAB"></Rectangle>
+                            <TextBlock Text="Rækken indeholder fejl og kan ikke importeres." FontSize="12" LineHeight="12" LineStackingStrategy="BlockLineHeight" 
+                                       VerticalAlignment="Center" Margin="7,0,7,0" Foreground="White" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                            <Rectangle Width="10" Height="10" Fill="#E9C6EDFF"></Rectangle>
+                            <TextBlock Text="Rækken overskriver en eksisterende længdefordeling." Foreground="White" FontSize="12" LineHeight="13"
+                                       LineStackingStrategy="BlockLineHeight" VerticalAlignment="Center" Margin="7,0,7,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!--
+                    <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Foreground="{StaticResource InputHeaderForeground}"
+                               Text="'—' betyder, at kolonnen mangler." />-->
+                    
+                    <!-- Progress bar -->
+                    <StackPanel Margin="10,0" Visibility="{Binding IsLoading, Converter={StaticResource ProgressVisibilityConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        
+                        <TextBlock Text="{Binding ProgressText}" Foreground="{StaticResource InputHeaderForeground}" Margin="0,0,0,4" />
+                        
+                        <ProgressBar Height="10" Minimum="0" Maximum="{Binding ImportTotal, Mode=OneWay}" Value="{Binding ImportProgress, Mode=OneWay}"
+                                     IsIndeterminate="{Binding IsProgressIndeterminate}" />
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

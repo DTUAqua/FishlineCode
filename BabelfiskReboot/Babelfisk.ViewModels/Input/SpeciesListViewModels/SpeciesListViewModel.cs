@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -26,6 +26,7 @@ namespace Babelfisk.ViewModels.Input
         private DelegateCommand _cmdShowStation;
         private DelegateCommand _cmdShowParent;
         private DelegateCommand _cmdDeleteAllSpeciesListItems;
+        private DelegateCommand _cmdImportLengthDistributions;
 
         private DelegateCommand<SpeciesListItem> _cmdShowLAVRep;
         private DelegateCommand<SpeciesListItem> _cmdShowSFRep;
@@ -1011,6 +1012,57 @@ namespace Babelfisk.ViewModels.Input
         #endregion
 
 
+        #region Import Length Distributions Command
+
+        public DelegateCommand ImportLengthDistributionsCommand
+        {
+            get
+            {
+                return _cmdImportLengthDistributions ??
+                    (_cmdImportLengthDistributions = new DelegateCommand(ImportLengthDistributions));
+            }
+        }
+
+        private void ImportLengthDistributions()
+        {
+            try
+            {
+                if (IsLoading || Sample == null || !HasEditingRights || !CanEditOffline)
+                    return;
+
+                if (HasUnsavedData)
+                {
+                    AppRegionManager.ShowMessageBox("Gem artslisten, før du importerer længdefordelinger.");
+                    return;
+                }
+
+                var viewModel = new ImportLengthDistributionsViewModel(this);
+                AppRegionManager.LoadWindowViewFromViewModel(viewModel, true, "StandardWindowWithBorderStyle");
+                if (viewModel.HasSavedChanges)
+                    ReloadAfterLengthImportAsync();
+            }
+            catch (Exception e)
+            {
+                LogAndDispatchUnexpectedErrorMessage(e);
+            }
+        }
+
+        private async void ReloadAfterLengthImportAsync()
+        {
+            try
+            {
+                int sampleId = Sample.sampleId;
+                int tripId = Sample.tripId;
+                await InitializeAsync();
+                RefreshTree(Items.ToList(), tripId, sampleId);
+            }
+            catch (Exception e)
+            {
+                LogAndDispatchUnexpectedErrorMessage(e);
+            }
+        }
+        #endregion
+
         #region New Row Command
 
 
@@ -1020,7 +1072,7 @@ namespace Babelfisk.ViewModels.Input
         }
 
 
-        private SpeciesListItem GetNewSpeciesListItem()
+        internal SpeciesListItem GetNewSpeciesListItem()
         {
             SpeciesListItem sli = null;
 

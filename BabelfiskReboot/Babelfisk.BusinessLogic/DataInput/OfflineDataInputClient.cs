@@ -556,10 +556,11 @@ namespace Babelfisk.BusinessLogic.DataInput
                 UpdateEntityOfflineState(ls.Animal);
 
                  //If animal is deleted, delete child objects in the right order (not counting on cascade delete to work or be set up)
-                if (ls.Animal != null && ls.Animal.ChangeTracker.State == ObjectState.Deleted && ls.AnimalInfo.OfflineState != ObjectState.Added)
+                if (ls.Animal.ChangeTracker.State == ObjectState.Deleted)
                 {
                     //Add it to offline deleted entities on SubSample (this will delete the entity when synched)
-                    ssExisting.OfflineDeletedEntities.Add(ls);
+                    if (ls.Animal.OfflineState != ObjectState.Added)
+                        ssExisting.OfflineDeletedEntities.Add(ls);
                 }
                 else
                 {
@@ -574,7 +575,7 @@ namespace Babelfisk.BusinessLogic.DataInput
                         if (ls.AnimalInfo.OfflineState == ObjectState.Unchanged)
                             ls.Animal.OfflineDeletedEntities.Add(ls.AnimalInfo);
                     }
-                    else
+                    else if (ls.AnimalInfo != null)
                     {
                         if(ls.AnimalInfo.ChangeTracker.State == ObjectState.Added)
                             ls.AnimalInfo.animalInfoId = Offline.OfflineDictionary.Instance.CreateNewId();
@@ -605,7 +606,8 @@ namespace Babelfisk.BusinessLogic.DataInput
                         ls.Animal.AnimalInfo.Add(ls.AnimalInfo);
                     }
 
-                    UpdateEntityOfflineState(ls.AnimalInfo);
+                    if (ls.AnimalInfo != null)
+                        UpdateEntityOfflineState(ls.AnimalInfo);
 
                     ls.Animal.Age.Clear();
                     ls.Ages.ForEach(a =>

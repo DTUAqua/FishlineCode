@@ -14,6 +14,7 @@
              xmlns:vm="clr-namespace:Babelfisk.ViewModels.Input;assembly=Babelfisk.ViewModels"
              xmlns:set="clr-namespace:Babelfisk.BusinessLogic.Settings;assembly=Babelfisk.BusinessLogic"
              xmlns:ancBe="clr-namespace:Anchor.Core.Controls.Behaviors;assembly=Anchor.Core.Controls"
+             xmlns:ffEnt="clr-namespace:Babelfisk.Entities;assembly=Babelfisk.Entities"
              xmlns:Microsoft_Windows_Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"
              mc:Ignorable="d"  x:Name="uCtrl"
              d:DesignWidth="900" d:DesignHeight="250">
@@ -293,8 +294,28 @@
 
                             <!-- To MaveIndhold button -->
                             <Button Command="{Binding Path=LavSFViewModel.SelectedStomachCommand}" SnapsToDevicePixels="True" DockPanel.Dock="Right"
-                                                                          HorizontalAlignment="Right" Margin="0,0,10,0" KeyboardNavigation.TabIndex="2"
-                                                                          Template="{StaticResource ResourceKey=standardButtonBright}"  FontSize="15" >
+                                    HorizontalAlignment="Right" Margin="0,0,10,0" KeyboardNavigation.TabIndex="2"
+                                    FontSize="15" >
+                                <Button.Style>
+                                    <Style TargetType="{x:Type Button}">
+                                        <Setter Property="Template" Value="{StaticResource ResourceKey=standardButtonBright}" />
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Path=SubSampleType}">
+                                                <DataTrigger.Value>
+                                                    <ffEnt:SubSampleType>SFRep</ffEnt:SubSampleType>
+                                                </DataTrigger.Value>
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Path=SubSampleType}">
+                                                <DataTrigger.Value>
+                                                    <ffEnt:SubSampleType>SFNotRep</ffEnt:SubSampleType>
+                                                </DataTrigger.Value>
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
                               <Button.Content>
                                 <StackPanel Orientation="Horizontal">
                                   <Image Opacity="0.7" Margin="4,1,7,0"  Width="14" Source="pack://application:,,,/Resources/Images/Treeview/mave_rød.png" >

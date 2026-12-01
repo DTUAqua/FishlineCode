@@ -321,6 +321,9 @@
     <Compile Include="Views\Import\ImportStationView.xaml.cs">
       <DependentUpon>ImportStationView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Input\SpeciesListViews\ImportLengthDistributionsView.xaml.cs">
+      <DependentUpon>ImportLengthDistributionsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Input\SpeciesListViews\SpeciesListStatisticsView.xaml.cs">
       <DependentUpon>SpeciesListStatisticsView.xaml</DependentUpon>
     </Compile>
@@ -597,6 +600,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Import\ImportStationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Input\SpeciesListViews\ImportLengthDistributionsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
